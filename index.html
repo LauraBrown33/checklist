@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCS In-Call Checklist — Rossen Law Firm</title>
+<style>
+  :root {
+    --navy: #1a3a5c;
+    --navy-dark: #10263d;
+    --orange: #E68A00;
+    --orange-bg: #FFF3E0;
+    --orange-text: #8B4000;
+    --text: #111;
+    --muted: #666;
+    --border: #ddd;
+    --card: #fff;
+    --bg: #f5f6f8;
+    --check: #1a7a3a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+
+  /* Sticky action bar */
+  .actionbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(6px);
+    padding: 12px 16px;
+    margin: -20px -24px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .actionbar .grow { flex: 1; }
+  .actionbar .progress {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 14px;
+  }
+  .actionbar .progress .pct {
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: 8px;
+  }
+  button, .btn {
+    font: inherit;
+    font-size: 14px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button:hover { background: #f0f2f4; }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--navy-dark); }
+  .btn-danger {
+    background: #fff;
+    color: #b02a2a;
+    border-color: #e0b0b0;
+  }
+  .btn-danger:hover { background: #fbecec; }
+
+  /* Header */
+  header.doc {
+    margin-bottom: 20px;
+  }
+  header.doc h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  header.doc .subtitle {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 13px;
+    margin: 0;
+  }
+  header.doc hr {
+    border: 0;
+    border-top: 2px solid var(--navy);
+    margin: 12px 0 0;
+  }
+
+  /* Stage cards */
+  .stage {
+    background: var(--card);
+    border-radius: 8px;
+    margin-top: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .stage > h2 {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 16px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .stage-body { padding: 12px 16px 14px; }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 10px 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* Checklist items */
+  ul.checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #eef0f2;
+  }
+  ul.checks li:last-child { border-bottom: 0; }
+  ul.checks input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #999;
+    border-radius: 3px;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    position: relative;
+  }
+  ul.checks input[type="checkbox"]:checked {
+    background: var(--check);
+    border-color: var(--check);
+  }
+  ul.checks input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  ul.checks label {
+    cursor: pointer;
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  ul.checks li.checked label {
+    color: #7a7a7a;
+    text-decoration: line-through;
+  }
+
+  /* Warnings */
+  .warning {
+    background: var(--orange-bg);
+    color: var(--orange-text);
+    border-left: 3px solid var(--orange);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 10px;
+  }
+  .warning strong { font-style: normal; font-weight: 700; }
+
+  .note {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 12.5px;
+    margin: 6px 0 0;
+  }
+
+  /* Score checkpoint */
+  .score-box {
+    background: #f0f6fb;
+    border: 1px solid #cddced;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 6px;
+  }
+  .score-box .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .score-box label.score-label {
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .score-box input.score {
+    width: 60px;
+    padding: 6px 8px;
+    border: 1px solid #b8c9dc;
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .score-legend {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .score-legend b { color: var(--navy); }
+
+  /* Notes */
+  .notes-wrap {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+  }
+  .notes-wrap h3 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .notes-wrap textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+
+  /* Footer */
+  footer.doc {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: center;
+  }
+  footer.doc .flow {
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+  }
+
+  /* Reset dialog */
+  .modal-back {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal-back.show { display: flex; }
+  .modal {
+    background: #fff;
+    padding: 22px 24px;
+    border-radius: 8px;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .modal h3 { margin: 0 0 8px; color: var(--navy); }
+  .modal p { margin: 0 0 16px; color: var(--muted); }
+  .modal .actions { display: flex; gap: 8px; justify-content: center; }
+
+  /* Print styles — match PDF layout as closely as possible */
+  @media print {
+    @page { size: letter portrait; margin: 0.4in; }
+    html, body { background: #fff; font-size: 8pt; }
+    .page { max-width: 100%; padding: 0; }
+    .actionbar, .modal-back, .notes-wrap, .score-legend { display: none !important; }
+    .stage {
+      box-shadow: none;
+      border: 1px solid #999;
+      margin-top: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .stage > h2 {
+      background: #1a3a5c !important;
+      color: #fff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 4px 8px;
+      font-size: 9pt;
+    }
+    .stage-body { padding: 6px 8px 8px; }
+    ul.checks li { padding: 2px 0; border-bottom: none; }
+    ul.checks input[type="checkbox"] {
+      width: 10px; height: 10px;
+      border: 1px solid #000;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    ul.checks label { font-size: 8pt; line-height: 1.15; }
+    .warning {
+      background: #FFF3E0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-size: 7.5pt;
+      padding: 3px 6px;
+    }
+    .section-title { font-size: 8pt; }
+    header.doc h1 { font-size: 13pt; }
+    header.doc .subtitle { font-size: 8pt; }
+    .score-box { padding: 4px 8px; font-size: 8pt; }
+    footer.doc { font-size: 8pt; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 12px; }
+    .actionbar { margin: -12px -12px 12px; padding: 10px 12px; }
+    header.doc h1 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ACTION BAR -->
+  <div class="actionbar">
+    <div class="grow">
+      <div class="progress">
+        <span id="prog">0 / 0</span>
+        <span class="pct" id="pct">0%</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="window.print()">🖨 Print</button>
+    <button class="btn-danger" onclick="askReset()">↻ Reset</button>
+  </div>
+
+  <!-- HEADER -->
+  <header class="doc">
+    <h1>Rossen Law Firm — CCS In-Call Checklist</h1>
+    <p class="subtitle">Use during a live Case Evaluation. Check items off as you go. This is a checkpoint list, not a script — for full language, see the Sales Scripts SOP §4.</p>
+    <hr>
+  </header>
+
+  <!-- Content is generated by JS from a data model so state persists cleanly -->
+  <div id="content"></div>
+
+  <!-- NOTES -->
+  <div class="notes-wrap">
+    <h3>Notes</h3>
+    <textarea id="notes" placeholder="Free-form notes for this call…"></textarea>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="doc">
+    <div class="flow">OPEN → DISCOVER → 1st CLOSE → POSITION → PRESENT → OBJECTIONS → CLOSE → POST</div>
+    Full language: Sales Scripts SOP §2 (Roadmap) · Objection scripts: §4 Reference Guide · Money objections: §5 Payment Structure &amp; Find the Money
+  </footer>
+</div>
+
+<!-- Reset confirmation -->
+<div class="modal-back" id="modal">
+  <div class="modal">
+    <h3>Reset the checklist?</h3>
+    <p>This clears every checkbox, the score, and notes. Use this at the end of a call before starting the next one.</p>
+    <div class="actions">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="btn-danger" onclick="doReset()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* --------------- DATA MODEL --------------- */
+const STAGES = [
+  {
+    id: "pre",
+    title: "Pre-Call Setup (30 sec — Version A only)",
+    sections: [
+      { items: [
+        "Correct Quick Guide pulled up",
+        "Salesforce lead / PM record open",
+        "Intake notes reviewed",
+        "Clerk search reviewed",
+        "Payment options accessible (LawPay, iQualify, Avant)",
+        "Pricing anchor number known",
+        "Any decision-maker on the calendar entry confirmed",
+      ]}
+    ],
+    note: "Cold-answered CEs (Version B): no prep time — go straight to Stage 1."
+  },
+  {
+    id: "s1",
+    title: "Stage 1 — Open (2–3 min)",
+    sections: [
+      { items: [
+        'Version A: referenced scheduled time, warm greeting by name',
+        'Version B: answered with <em>"Thank you for calling the Rossen Law Firm. We help good people when bad things happen. Who do I have the pleasure of speaking with?"</em>',
+        "Confirmed PNC can talk privately + has time",
+        'Stated role: <em>"non-attorney Client Care Specialist"</em>',
+        "Confirmed confidentiality",
+        "Set agenda for the call",
+        "Affirmed decision to call (if criminal — lower shame)",
+      ]}
+    ],
+    warning: '5+ min in and haven\'t asked <em>"tell me what happened"</em>. · PNC pushing for fees before Discover.'
+  },
+  {
+    id: "s2",
+    title: "Stage 2 — Discover (12–18 min)",
+    sections: [
+      { title: "Ask + Listen", items: [
+        '<em>"Tell me what happened"</em> — asked, went quiet',
+        "What they've tried so far",
+        "Their SPECIFIC pain (jail / job / license / family / immigration / record / reputation) — CAPTURE THIS",
+        "Financial responsibility (who pays)",
+        "Decision-maker status (self / spouse / parent)",
+        "Shopping signals",
+        "Urgency signals (court date / DUI 10-day / warrant / custody)",
+        "Priors + enhancers (weapons / kids present / immigration / license risk)",
+        "Summarized back to PNC before moving on",
+      ]},
+      { title: "Capture in Salesforce", items: [
+        "Charge + felony degree",
+        "County",
+        "Stage (Investigation / Pre-File / Filed / Post-File)",
+        "Priors + general nature",
+        "Custody status",
+        "Court dates + urgency triggers",
+        "Injunction / RPO if applicable",
+      ]}
+    ],
+    warning: "You're talking more than PNC. · Haven't asked about pain in ≥2 of 3 dimensions (time / money / reputation). · PNC hasn't named what they'd lose."
+  },
+  {
+    id: "check",
+    title: "First Close Checkpoint",
+    scoreBox: true
+  },
+  {
+    id: "s3",
+    title: "Stage 3 — Position (3–5 min)",
+    sections: [
+      { items: [
+        "Referenced RLF team model (Principle 4 — not a solo lawyer drowning)",
+        "Named case-specific value point (Formal Review for DUI / bondsman for FA / IOR for pre-file / etc.)",
+        "Tied value language back to their SPECIFIC pain from Discover",
+        "Value Triangle framing implicit (Value → Seriousness → Time)",
+        "PNC verbalized understanding of ≥1 value point",
+      ]}
+    ],
+    warning: "Pitching features (bios, awards, years) instead of tying to their pain. · PNC asking about price before value landed."
+  },
+  {
+    id: "s4",
+    title: "Stage 4 — Present the Investment (2–3 min) · 3-Beat Structure",
+    sections: [
+      { items: [
+        '<strong>Beat 1:</strong> Anchored to PNC\'s specific pain: <em>"[Name], you told me [their pain]. Our team\'s investment to fight for that is $______."</em>',
+        "<strong>Beat 2:</strong> SILENCE. Said the number. Stopped. Did not fill the gap.",
+        '<strong>Beat 3:</strong> ONLY after PNC reacted, asked: <em>"How would you like to handle that?"</em>',
+      ]}
+    ],
+    warning: "Justified / defended / apologized for the fee. · Led with a discount before an objection surfaced. · Filled the silence."
+  },
+  {
+    id: "s5",
+    title: "Stage 5 — Handle Objections (5–15 min variable)",
+    sections: [
+      { title: "For every objection: Hear → Test → Map-the-Path (full scripts in Sales Scripts SOP §4)", items: [
+        "<strong>Hear:</strong> Acknowledged what they said, didn't debate",
+        "<strong>Test:</strong> Confirmed the real objection (money / spouse / shopping / attorney-direct / etc.)",
+        "<strong>Map-the-Path:</strong> Offered the specific next step",
+      ]},
+      { title: "If money objection (most common)", items: [
+        "Diagnosed Cash Flow vs. Budget (§5.2)",
+        "Ran Find the Money 8-step sequence (§5.3)",
+        "Backed out the Payment Ladder (§5.4) — no rung skipped",
+        'BEFORE any discount: closed the <em>"aside from money, do you want to work with RLF?"</em> gate',
+      ]},
+      { title: 'If "keep searching"', items: [
+        "Ran criteria-curation process (full script in §4)",
+        "Set follow-up for AFTER their meetings with other firms",
+      ]}
+    ],
+    warning: 'Same objection handled 2+ times (ask <em>"is there anything else besides X?"</em>). · Pitching harder as PNC gets quieter. · Skipped a rung of the ladder. · Offered discount without closing the gate.'
+  },
+  {
+    id: "s6",
+    title: "Stage 6 — Close & Next Steps (3–5 min)",
+    sections: [
+      { title: "If CLOSED today", items: [
+        "Fee + payment method + plan (if any) confirmed",
+        "Contract sent via Conga Sign <strong>while PNC on the phone</strong>",
+        "Signature confirmed",
+        "Payment processed (down or full)",
+        "Backup credit card on file (even for cash/Zelle/check)",
+        "PM converted to Hired in Salesforce (Client Care SOP §5.9 → §16)",
+        "Case assigned in Case Conversion Chat (Managing Attorney picks up within 4 hrs)",
+        "Welcome Call scheduled within 24 hrs",
+        "Did NOT change Onboarding Stage manually (automated by Managing Attorney's Lead Attorney assignment)",
+      ]},
+      { title: "If NOT closed today", items: [
+        "Specific next-step touchpoint on the calendar (date + time — not vague)",
+        "PM Phase updated to Post-CE Follow-Up (Client Care SOP §3.3)",
+        "Follow-up call / text drafted per §4 follow-up scripts",
+      ]}
+    ],
+    warning: 'PNC left without a specific next step. · Said <em>"let me know if you want to move forward"</em> — that\'s an exit, not a next step. · Signed contract but payment not processed. · Convert-but-forgot-Case-Conversion-Chat assignment.'
+  },
+  {
+    id: "post",
+    title: "Post-Call — Within 15 Minutes of Ending",
+    sections: [
+      { title: "CE Notes complete (Client Care SOP §5.13)", items: [
+        "Problem Identification",
+        "Client's Main Concern",
+        "Additional Client Information",
+        "Reason for No-Hire (if applicable)",
+        "Financial Information",
+        "Conversion % (your read)",
+      ]},
+      { title: "Transcript workflow (Client Care SOP §5.14)", items: [
+        "Retrieved call transcript from Salesforce Activity",
+        "Pasted transcript into RLF Intake Gem (Gemini)",
+        "Pasted Gem output into Incident Description",
+      ]},
+      { title: "Salesforce record clean", items: [
+        "All case detail fields from Stage 2 captured",
+        "Lead Source + Lead Source Detail confirmed",
+        "Contact Roles updated if PNC ≠ caller",
+        "Follow-up scheduled if not closed",
+      ]},
+      { title: "Notified where needed", items: [
+        "If FA case → Managing Attorney texted, Legal Work Chat tagged",
+        "If DMV / License Reinstatement → LA1 scheduled",
+        "If Federal → Adam as Lead Attorney set",
+      ]}
+    ],
+    warning: 'Any CE Notes field is blank. · Transcript wasn\'t processed through Gemini. · Any case detail field left empty because "I\'ll get to it later."'
+  }
+];
+
+/* --------------- RENDER --------------- */
+const STORAGE_KEY = "rlf_ccs_checklist_v1";
+
+function render() {
+  const root = document.getElementById("content");
+  root.innerHTML = "";
+  let cbIndex = 0;
+
+  STAGES.forEach(stage => {
+    const card = document.createElement("section");
+    card.className = "stage";
+    card.innerHTML = `<h2>${stage.title}</h2>`;
+    const body = document.createElement("div");
+    body.className = "stage-body";
+
+    // Score box for the First Close Checkpoint
+    if (stage.scoreBox) {
+      body.innerHTML = `
+        <div class="score-box">
+          <div class="row">
+            <label class="score-label" for="score">Ask: <em>"On a scale from 1–10, 10 meaning you're ready to engage us today, where are you?"</em></label>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <span class="score-label">Score:</span>
+            <input type="number" min="1" max="10" class="score" id="score" placeholder="—">
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);">
+              <input type="checkbox" data-checkbox="checkpoint-asked" id="cbcheckpoint" style="width:16px;height:16px;">
+              Asked and captured
+            </label>
+          </div>
+          <div class="score-legend">
+            <b>8–10</b> compress Position → Present + Close · <b>5–7</b> standard flow · <b>3–4</b> "keep searching" criteria curation · <b>1–2</b> exit or Find the Money
+          </div>
+        </div>
+      `;
+      card.appendChild(body);
+      root.appendChild(card);
+      return;
+    }
+
+    if (stage.sections) {
+      stage.sections.forEach(sec => {
+        if (sec.title) {
+          const h = document.createElement("div");
+          h.className = "section-title";
+          h.innerHTML = sec.title;
+          body.appendChild(h);
+        }
+        const ul = document.createElement("ul");
+        ul.className = "checks";
+        sec.items.forEach(item => {
+          const li = document.createElement("li");
+          const id = `cb_${stage.id}_${cbIndex++}`;
+          li.innerHTML = `
+            <input type="checkbox" id="${id}" data-checkbox="${id}">
+            <label for="${id}">${item}</label>
+          `;
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      });
+    }
+
+    if (stage.note) {
+      const n = document.createElement("p");
+      n.className = "note";
+      n.textContent = stage.note;
+      body.appendChild(n);
+    }
+
+    if (stage.warning) {
+      const w = document.createElement("div");
+      w.className = "warning";
+      w.innerHTML = `<strong>⚠ WARNING:</strong> ${stage.warning}`;
+      body.appendChild(w);
+    }
+
+    card.appendChild(body);
+    root.appendChild(card);
+  });
+
+  wireEvents();
+  loadState();
+  updateProgress();
+}
+
+/* --------------- STATE (localStorage) --------------- */
+function collectState() {
+  const state = { checks: {}, score: "", notes: "" };
+  document.querySelectorAll('[data-checkbox]').forEach(cb => {
+    state.checks[cb.dataset.checkbox] = cb.checked;
+  });
+  const s = document.getElementById("score");
+  const n = document.getElementById("notes");
+  if (s) state.score = s.value;
+  if (n) state.notes = n.value;
+  return state;
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState())); } catch (e) {}
+}
+
+function loadState() {
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) {}
+  if (!state) return;
+  Object.entries(state.checks || {}).forEach(([id, v]) => {
+    const cb = document.querySelector(`[data-checkbox="${id}"]`);
+    if (cb) { cb.checked = !!v; updateItemStyle(cb); }
+  });
+  if (state.score) { const s = document.getElementById("score"); if (s) s.value = state.score; }
+  if (state.notes) { const n = document.getElementById("notes"); if (n) n.value = state.notes; }
+}
+
+function updateItemStyle(cb) {
+  const li = cb.closest("li");
+  if (!li) return;
+  li.classList.toggle("checked", cb.checked);
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('ul.checks input[type="checkbox"]');
+  const done = document.querySelectorAll('ul.checks input[type="checkbox"]:checked');
+  const total = all.length;
+  const n = done.length;
+  const pct = total ? Math.round((n / total) * 100) : 0;
+  document.getElementById("prog").textContent = `${n} / ${total}`;
+  document.getElementById("pct").textContent = `${pct}%`;
+}
+
+function wireEvents() {
+  document.querySelectorAll('[data-checkbox]').forEach(cb => {
+    cb.addEventListener("change", () => {
+      updateItemStyle(cb);
+      updateProgress();
+      saveState();
+    });
+  });
+  const s = document.getElementById("score");
+  if (s) s.addEventListener("input", saveState);
+  const n = document.getElementById("notes");
+  if (n) n.addEventListener("input", saveState);
+}
+
+/* --------------- RESET --------------- */
+function askReset() { document.getElementById("modal").classList.add("show"); }
+function closeModal() { document.getElementById("modal").classList.remove("show"); }
+function doReset() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  closeModal();
+  render();
+}
+
+document.addEventListener("DOMContentLoaded", render);
+</script>
+</body>
+</html>
