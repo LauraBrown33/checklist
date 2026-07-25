@@ -212,6 +212,49 @@
     margin: 6px 0 0;
   }
 
+  /* Track selector */
+  .track-selector {
+    background: #fff7e6;
+    border: 1px solid #f0c669;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .track-selector .prompt {
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .track-selector .options {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .track-selector label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .track-selector input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--navy);
+  }
+  /* Inactive track dimming */
+  .track-block.inactive {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .track-block.inactive input,
+  .track-block.inactive label {
+    cursor: default;
+  }
+
   /* Score checkpoint */
   .score-box {
     background: #f0f6fb;
@@ -350,6 +393,15 @@
       font-size: 7.5pt;
       padding: 3px 6px;
     }
+    /* Both tracks show on print regardless of selector state */
+    .track-block.inactive { opacity: 1 !important; }
+    .track-selector {
+      background: #fff7e6 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 4px 8px;
+      font-size: 7.5pt;
+    }
     .section-title { font-size: 8pt; }
     header.doc h1 { font-size: 13pt; }
     header.doc .subtitle { font-size: 8pt; }
@@ -483,17 +535,32 @@ const STAGES = [
   },
   {
     id: "s3",
-    title: "Stage 3 — Position (3–5 min)",
+    title: "Stage 3 — Position (5–7 min)",
+    trackSelector: true,
     sections: [
-      { items: [
+      { title: "A. Diagnose — ask which track PNC is on", items: [
+        'Asked: <em>"Are you weighing whether to hire a private attorney at all, or have you decided you want a private attorney and comparing firms?"</em>',
+      ]},
+      { title: "B1. Track 1 — walk 3 alternate paths (make PNC name the cost)", track: 1, items: [
+        '<strong>Do Nothing</strong> — asked <em>"what happens if you don\'t act?"</em> — PNC named the cost',
+        '<strong>Public Defender (PD)</strong> — landed the 100+ caseload / plea-first reality',
+        '<strong>Pro-Se</strong> — asked <em>"what\'s your plan for [specific legal move]?"</em> — silence held',
+        "<strong>RLF</strong> — teed up as the fourth path",
+      ]},
+      { title: "B2. Track 2 — walk 1 alternate path (private firms only)", track: 2, items: [
+        '<strong>Cheaper private attorney</strong> — asked <em>"what does hiring the wrong one cost you?"</em> — PNC named the cost',
+        '<strong>RLF</strong> — teed up as the answer to "which private attorney"',
+      ]},
+      { title: "C. Position RLF (same for both tracks)", items: [
         "Referenced RLF team model (Principle 4 — not a solo lawyer drowning)",
+        "Referenced Principle 1 — <em>we are the standard</em>",
         "Named case-specific value point (Formal Review for DUI / bondsman for FA / IOR for pre-file / etc.)",
         "Tied value language back to their SPECIFIC pain from Discover",
         "Value Triangle framing implicit (Value → Seriousness → Time)",
         "PNC verbalized understanding of ≥1 value point",
       ]}
     ],
-    warning: "Pitching features (bios, awards, years) instead of tying to their pain. · PNC asking about price before value landed."
+    warning: 'Skipped Diagnose and walked wrong paths. · You did all the talking (PNC should name the costs). · Skipped alternate paths, jumped to "why RLF". · Track 1: didn\'t price ≥2 of 3. · Pitching features (bios, awards, years).'
   },
   {
     id: "s4",
@@ -625,13 +692,36 @@ function render() {
       return;
     }
 
+    // Track selector (Stage 3 only)
+    if (stage.trackSelector) {
+      const sel = document.createElement("div");
+      sel.className = "track-selector";
+      sel.innerHTML = `
+        <div class="prompt">Which track is PNC on?</div>
+        <div class="options">
+          <label><input type="radio" name="track" value="1" data-track-radio> <span>Track 1 — undecided about private counsel (walk 3 paths)</span></label>
+          <label><input type="radio" name="track" value="2" data-track-radio> <span>Track 2 — comparing private firms (walk 1 path)</span></label>
+        </div>
+      `;
+      body.appendChild(sel);
+    }
+
     if (stage.sections) {
       stage.sections.forEach(sec => {
+        // Wrap track-tagged sections so they can be dimmed
+        let container = body;
+        if (sec.track) {
+          const trackBlock = document.createElement("div");
+          trackBlock.className = "track-block";
+          trackBlock.dataset.trackBlock = sec.track;
+          body.appendChild(trackBlock);
+          container = trackBlock;
+        }
         if (sec.title) {
           const h = document.createElement("div");
           h.className = "section-title";
           h.innerHTML = sec.title;
-          body.appendChild(h);
+          container.appendChild(h);
         }
         const ul = document.createElement("ul");
         ul.className = "checks";
@@ -644,7 +734,7 @@ function render() {
           `;
           ul.appendChild(li);
         });
-        body.appendChild(ul);
+        container.appendChild(ul);
       });
     }
 
@@ -673,7 +763,7 @@ function render() {
 
 /* --------------- STATE (localStorage) --------------- */
 function collectState() {
-  const state = { checks: {}, score: "", notes: "" };
+  const state = { checks: {}, score: "", notes: "", track: "" };
   document.querySelectorAll('[data-checkbox]').forEach(cb => {
     state.checks[cb.dataset.checkbox] = cb.checked;
   });
@@ -681,6 +771,8 @@ function collectState() {
   const n = document.getElementById("notes");
   if (s) state.score = s.value;
   if (n) state.notes = n.value;
+  const t = document.querySelector('[data-track-radio]:checked');
+  if (t) state.track = t.value;
   return state;
 }
 
@@ -698,6 +790,20 @@ function loadState() {
   });
   if (state.score) { const s = document.getElementById("score"); if (s) s.value = state.score; }
   if (state.notes) { const n = document.getElementById("notes"); if (n) n.value = state.notes; }
+  if (state.track) {
+    const r = document.querySelector(`[data-track-radio][value="${state.track}"]`);
+    if (r) { r.checked = true; applyTrack(state.track); }
+  }
+}
+
+function applyTrack(trackVal) {
+  document.querySelectorAll('[data-track-block]').forEach(block => {
+    if (block.dataset.trackBlock === trackVal) {
+      block.classList.remove("inactive");
+    } else {
+      block.classList.add("inactive");
+    }
+  });
 }
 
 function updateItemStyle(cb) {
@@ -728,6 +834,12 @@ function wireEvents() {
   if (s) s.addEventListener("input", saveState);
   const n = document.getElementById("notes");
   if (n) n.addEventListener("input", saveState);
+  document.querySelectorAll('[data-track-radio]').forEach(r => {
+    r.addEventListener("change", () => {
+      applyTrack(r.value);
+      saveState();
+    });
+  });
 }
 
 /* --------------- RESET --------------- */
