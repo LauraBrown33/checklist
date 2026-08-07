@@ -471,16 +471,11 @@
 const STAGES = [
   {
     id: "pre",
-    title: "Pre-Call Setup (30 sec — Version A only)",
+    title: "Pre-Call Setup (Version A only)",
     sections: [
       { items: [
-        "Correct Quick Guide pulled up",
-        "Salesforce lead / PM record open",
-        "Intake notes reviewed",
-        "Clerk search reviewed",
+        "Quick Guide + Salesforce PM record open",
         "Payment options accessible (LawPay, iQualify, Avant)",
-        "Pricing anchor number known",
-        "Any decision-maker on the calendar entry confirmed",
       ]}
     ],
     note: "Cold-answered CEs (Version B): no prep time — go straight to Stage 1."
@@ -490,14 +485,9 @@ const STAGES = [
     title: "Stage 1 — Open (2–3 min)",
     sections: [
       { items: [
-        'Version A: referenced scheduled time, warm greeting by name',
-        'Version B: answered with <em>"Thank you for calling the Rossen Law Firm. We help good people when bad things happen. Who do I have the pleasure of speaking with?"</em>',
-        "Confirmed PNC can talk privately + has time",
-        '<strong>Disclosed call recording (FL two-party consent — REQUIRED):</strong> <em>"This call is being recorded for quality and training. That OK?"</em>',
-        'Stated role: <em>"non-attorney Client Care Specialist"</em>',
-        "Confirmed confidentiality",
-        "Set agenda for the call",
-        "Affirmed decision to call (if criminal — lower shame)",
+        '<strong style="color:#8B4000">Recording disclosure</strong> (FL two-party consent — REQUIRED): <em>"This call is being recorded for quality and training. That OK?"</em>',
+        'Role stated: <em>"non-attorney Client Care Specialist"</em> + confidentiality',
+        "Agenda set + affirmed decision to call",
       ]}
     ],
     warning: '5+ min in and haven\'t asked <em>"tell me what happened"</em>. · PNC pushing for fees before Discover.'
@@ -506,28 +496,15 @@ const STAGES = [
     id: "s2",
     title: "Stage 2 — Discover (12–18 min)",
     sections: [
-      { title: "Ask + Listen", items: [
+      { items: [
         '<em>"Tell me what happened"</em> — asked, went quiet',
-        "What they've tried so far",
-        "Their SPECIFIC pain (jail / job / license / family / immigration / record / reputation) — CAPTURE THIS",
-        "Financial responsibility (who pays)",
-        "Decision-maker status (self / spouse / parent)",
-        "Shopping signals",
-        "Urgency signals (court date / DUI 10-day / warrant / custody)",
-        "Priors + enhancers (weapons / kids present / immigration / license risk)",
+        "SPECIFIC pain captured (jail / job / license / family / immigration / record / reputation)",
+        "Decision-maker confirmed (self / spouse / parent)",
+        "Urgency triggers surfaced (court date / 10-day / warrant / custody)",
         "Summarized back to PNC before moving on",
-      ]},
-      { title: "Capture in Salesforce", items: [
-        "Charge + felony degree",
-        "County",
-        "Stage (Investigation / Pre-File / Filed / Post-File)",
-        "Priors + general nature",
-        "Custody status",
-        "Court dates + urgency triggers",
-        "Injunction / RPO if applicable",
       ]}
     ],
-    warning: "You're talking more than PNC. · Haven't asked about pain in ≥2 of 3 dimensions (time / money / reputation). · PNC hasn't named what they'd lose."
+    warning: "You're talking more than PNC. · PNC hasn't named what they'd lose."
   },
   {
     id: "check",
@@ -540,116 +517,69 @@ const STAGES = [
     trackSelector: true,
     sections: [
       { title: "A. Diagnose — ask which track PNC is on", items: [
-        'Asked: <em>"Are you weighing whether to hire a private attorney at all, or have you decided you want a private attorney and comparing firms?"</em>',
+        'Asked: <em>"Are you weighing whether to hire a private attorney at all, or comparing firms?"</em>',
       ]},
       { title: "B1. Track 1 — walk 3 alternate paths (make PNC name the cost)", track: 1, items: [
-        '<strong>Do Nothing</strong> — asked <em>"what happens if you don\'t act?"</em> — PNC named the cost',
-        '<strong>Public Defender (PD)</strong> — landed the 100+ caseload / plea-first reality',
-        '<strong>Pro-Se</strong> — asked <em>"what\'s your plan for [specific legal move]?"</em> — silence held',
-        "<strong>RLF</strong> — teed up as the fourth path",
+        '<strong>Do Nothing</strong> — PNC named the cost',
+        '<strong>Public Defender</strong> — 100+ caseload / plea-first reality landed',
+        '<strong>Pro-Se</strong> — asked <em>"what\'s your plan for [specific move]?"</em>, silence held',
       ]},
       { title: "B2. Track 2 — walk 1 alternate path (private firms only)", track: 2, items: [
-        '<strong>Cheaper private attorney</strong> — asked <em>"what does hiring the wrong one cost you?"</em> — PNC named the cost',
-        '<strong>RLF</strong> — teed up as the answer to "which private attorney"',
+        '<strong>Cheaper private attorney</strong> — PNC named the cost of hiring the wrong one',
       ]},
-      { title: "C. Position RLF (same for both tracks)", items: [
-        "Referenced RLF team model (Principle 4 — not a solo lawyer drowning)",
-        "Referenced Principle 1 — <em>we are the standard</em>",
-        "Named case-specific value point (Formal Review for DUI / bondsman for FA / IOR for pre-file / etc.)",
-        "Tied value language back to their SPECIFIC pain from Discover",
-        "Value Triangle framing implicit (Value → Seriousness → Time)",
-        "PNC verbalized understanding of ≥1 value point",
+      { title: "C. Position RLF", items: [
+        "RLF value point tied to SPECIFIC pain from Discover (Principle 4 team model + case-type value)",
       ]}
     ],
-    warning: 'Skipped Diagnose and walked wrong paths. · You did all the talking (PNC should name the costs). · Skipped alternate paths, jumped to "why RLF". · Track 1: didn\'t price ≥2 of 3. · Pitching features (bios, awards, years).'
+    warning: 'Skipped Diagnose and walked wrong paths. · You did all the talking. · Pitching features (bios, awards, years).'
   },
   {
     id: "s4",
-    title: "Stage 4 — Present the Investment (2–3 min) · 3-Beat Structure",
+    title: "Stage 4 — Present the Investment (2–3 min)",
     sections: [
       { items: [
-        '<strong>Beat 1:</strong> Anchored to PNC\'s specific pain: <em>"[Name], you told me [their pain]. Our team\'s investment to fight for that is $______."</em>',
-        "<strong>Beat 2:</strong> SILENCE. Said the number. Stopped. Did not fill the gap.",
-        '<strong>Beat 3:</strong> ONLY after PNC reacted, asked: <em>"How would you like to handle that?"</em>',
+        '<strong>Beat 1:</strong> <em>"[Name], you told me [their pain]. Our investment to fight for that is $______."</em>',
+        '<strong style="color:#8B4000">Beat 2: SILENCE</strong> — said the number, stopped, did NOT fill the gap',
+        '<strong>Beat 3:</strong> ONLY after PNC reacted: <em>"How would you like to handle that?"</em>',
       ]}
     ],
-    warning: "Justified / defended / apologized for the fee. · Led with a discount before an objection surfaced. · Filled the silence."
+    warning: 'Justified / defended / apologized for the fee. · Led with a discount before an objection surfaced. · Filled the silence.'
   },
   {
     id: "s5",
-    title: "Stage 5 — Handle Objections (5–15 min variable)",
+    title: "Stage 5 — Handle Objections (5–15 min)",
     sections: [
-      { title: "For every objection: Hear → Test → Map-the-Path (full scripts in Sales Scripts SOP §4)", items: [
-        "<strong>Hear:</strong> Acknowledged what they said, didn't debate",
-        "<strong>Test:</strong> Confirmed the real objection (money / spouse / shopping / attorney-direct / etc.)",
-        "<strong>Map-the-Path:</strong> Offered the specific next step",
-      ]},
-      { title: "If money objection (most common)", items: [
-        "Diagnosed Cash Flow vs. Budget (§5.2)",
-        "Ran Find the Money 8-step sequence (§5.3)",
-        "Backed out the Payment Ladder (§5.4) — no rung skipped",
-        'BEFORE any discount: closed the <em>"aside from money, do you want to work with RLF?"</em> gate',
-      ]},
-      { title: 'If "keep searching"', items: [
-        "Ran criteria-curation process (full script in §4)",
-        "Set follow-up for AFTER their meetings with other firms",
+      { items: [
+        "HTM used — <strong>Hear</strong> (acknowledge) · <strong>Test</strong> (is this the real objection?) · <strong>Map</strong> (specific next step)",
+        'If money: <strong style="color:#8B4000">PIF gate closed FIRST</strong> — <em>"Aside from money, are you ready?"</em> — then §5 Payment Ladder in order, no rung skipped',
       ]}
     ],
-    warning: 'Same objection handled 2+ times (ask <em>"is there anything else besides X?"</em>). · Pitching harder as PNC gets quieter. · Skipped a rung of the ladder. · Offered discount without closing the gate.'
+    warning: 'Same objection handled 2+ times. · Pitching harder as PNC gets quieter. · Skipped a rung of the ladder. · Discount offered without closing the gate.'
   },
   {
     id: "s6",
     title: "Stage 6 — Close & Next Steps (3–5 min)",
     sections: [
-      { title: "If CLOSED today", items: [
-        "Fee + payment method + plan (if any) confirmed",
-        "Contract sent via Conga Sign <strong>while PNC on the phone</strong>",
-        "Signature confirmed",
-        "Payment processed (down or full)",
-        "Backup credit card on file (even for cash/Zelle/check)",
-        "PM converted to Hired in Salesforce (Client Care SOP §5.9 → §16)",
-        "Case assigned in Case Conversion Chat (Managing Attorney picks up within 4 hrs)",
-        "Welcome Call scheduled within 24 hrs",
-        "Did NOT change Onboarding Stage manually (automated by Managing Attorney's Lead Attorney assignment)",
-      ]},
-      { title: "If NOT closed today", items: [
-        "Specific next-step touchpoint on the calendar (date + time — not vague)",
-        "PM Phase updated to Post-CE Follow-Up (Client Care SOP §3.3)",
-        "Follow-up call / text drafted per §4 follow-up scripts",
+      { items: [
+        "Contract via Conga Sign + payment processed <strong>WHILE ON THE PHONE</strong>",
+        "Backup credit card on file (if payment plan or Half-Down — NOT required for PIF)",
+        "PM converted to Hired · Case Conversion Chat assigned (Managing Attorney picks up in 4 hrs)",
+        "Did NOT change Onboarding Stage manually (automated by Lead Attorney assignment)",
+        '<strong>If NOT closed today:</strong> specific next-step time on the calendar (date + name — never <em>"let me know"</em>)',
       ]}
     ],
-    warning: 'PNC left without a specific next step. · Said <em>"let me know if you want to move forward"</em> — that\'s an exit, not a next step. · Signed contract but payment not processed. · Convert-but-forgot-Case-Conversion-Chat assignment.'
+    warning: 'PNC left without a specific next step. · Signed contract but payment not processed. · Convert-but-forgot-Case-Conversion-Chat assignment.'
   },
   {
     id: "post",
-    title: "Post-Call — Within 15 Minutes of Ending",
+    title: "Post-Call — Within 15 Minutes",
     sections: [
-      { title: "CE Notes complete (Client Care SOP §5.13)", items: [
-        "Problem Identification",
-        "Client's Main Concern",
-        "Additional Client Information",
-        "Reason for No-Hire (if applicable)",
-        "Financial Information",
-        "Conversion % (your read)",
-      ]},
-      { title: "Transcript workflow (Client Care SOP §5.14)", items: [
-        "Retrieved call transcript from Salesforce Activity",
-        "Pasted transcript into RLF Intake Gem (Gemini)",
-        "Pasted Gem output into Incident Description",
-      ]},
-      { title: "Salesforce record clean", items: [
-        "All case detail fields from Stage 2 captured",
-        "Lead Source + Lead Source Detail confirmed",
-        "Contact Roles updated if PNC ≠ caller",
-        "Follow-up scheduled if not closed",
-      ]},
-      { title: "Notified where needed", items: [
-        "If FA case → Managing Attorney texted, Legal Work Chat tagged",
-        "If DMV / License Reinstatement → LA1 scheduled",
-        "If Federal → Adam as Lead Attorney set",
+      { items: [
+        "CE Notes complete (Problem ID · Main Concern · Financial · Reason for No-Hire · Conversion %)",
+        "Transcript → RLF Intake Gem (Gemini) → paste to Incident Description",
       ]}
     ],
-    warning: 'Any CE Notes field is blank. · Transcript wasn\'t processed through Gemini. · Any case detail field left empty because "I\'ll get to it later."'
+    warning: 'Any CE Notes field is blank. · Transcript wasn\'t processed through Gemini.'
   }
 ];
 
